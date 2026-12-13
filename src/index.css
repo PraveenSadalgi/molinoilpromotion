@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #111111;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Anton', system-ui, sans-serif;
+}
+
+.font-impact {
+  font-family: 'Anton', 'Barlow Condensed', system-ui, sans-serif;
+}
+
+/* Metallic gold text treatment */
+.text-metallic-gold {
+  background: linear-gradient(
+    135deg,
+    #fff3a1 0%,
+    #ffd700 22%,
+    #ffeb00 45%,
+    #d49b00 68%,
+    #fff4b8 85%,
+    #ffd700 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Seamless marquee animations */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-product-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-product-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Animated gradient border shimmer for featured cards */
+@keyframes borderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gold-border {
+  background: linear-gradient(90deg, #ffd700, #ffeb00, #e30613, #ffd700);
+  background-size: 300% 300%;
+  animation: borderSweep 5s ease infinite;
+}
+
+/* Subtle CTA pulse ring */
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(17, 17, 17, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(17, 17, 17, 0);
+  }
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-product-marquee,
+  .text-metallic-gold,
+  .animated-gold-border,
+  .animate-cta-pulse {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
